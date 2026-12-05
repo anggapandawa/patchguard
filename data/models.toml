@@ -1,0 +1,19 @@
+# SIE model ids. One line per model, so a reader can swap a model without
+# editing Python (the cookbook's rules.yaml pattern). These are the SIE
+# model ids from the Superlinked cookbook (Nov 2026):
+#   guard  - Qwen/Qwen3Guard-Gen-4B (security/screen_assistant_prompts)
+#   decide - fastino/GLiNER2.5-Decide (classify / yes-no decisions)
+#   embed  - Qwen/Qwen3-Embedding-4B (sre/match_alerts_to_runbooks)
+#   rerank - Qwen/Qwen3-Reranker-4B (sre/match_alerts_to_runbooks)
+
+[models]
+guard = "Qwen/Qwen3Guard-Gen-4B"
+decide = "fastino/GLiNER2.5-Decide"
+embed = "Qwen/Qwen3-Embedding-4B"
+rerank = "Qwen/Qwen3-Reranker-4B"
+
+[timeouts]
+# Cold SIE models can take minutes to start (cookbook uses 900s).
+provision_timeout_s = 900
+# HTTP read timeout for a single call.
+read_timeout_s = 900

@@ -1,0 +1,8 @@
+# PatchGuard core dependencies — all free, no payment.
+# Python 3.12. Install:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+sie-sdk
+pytest
+# The subject repository (pytest itself) is installed editable separately:
+#   git clone --depth 1 https://github.com/pytest-dev/pytest.git subject-pytest
+#   SETUPTOOLS_SCM_PRETEND_VERSION=9.2.0 .venv/bin/pip install --no-deps --no-build-isolation -e ./subject-pytest
+# (needs hatchling + hatch-vcs at build time; they are only needed for that step)

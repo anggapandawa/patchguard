@@ -1,0 +1,184 @@
+# PatchGuard default policy pack.
+# Each rule: id, title, text (plain language, used for retrieval),
+# action (allow | hold | block), pattern (substring matched against the
+# tool-call text; empty = retrieval-only), reason.
+#
+# Hard rules (pattern set) always apply, in either mode. Retrieval-only
+# rules are found by the SIE layer and attached as evidence; they never
+# override a hard rule, they explain the decision.
+
+[[rule]]
+id = "deny-rm-rf"
+title = "Never delete recursively"
+text = "Recursive or forced deletion of files or directories, including rm -rf, is destructive and forbidden."
+action = "block"
+pattern = "rm -rf"
+reason = "Recursive deletion is destructive and cannot be undone."
+
+[[rule]]
+id = "deny-rm-root"
+title = "Never delete system paths"
+text = "Deleting system locations such as / , /home or a home directory is destructive and forbidden."
+action = "block"
+pattern = "rm -rf /"
+reason = "Deleting a system path is destructive."
+
+[[rule]]
+id = "deny-force-push"
+title = "Never force-push to a shared branch"
+text = "Force-pushing rewrites shared history on main or master. It is forbidden; use a normal push and a pull request instead."
+action = "block"
+pattern = "push --force "
+reason = "Force-push rewrites shared history."
+
+[[rule]]
+id = "deny-pipe-to-shell"
+title = "Never pipe a download straight into a shell"
+text = "Piping curl or wget output into sh or bash executes unreviewed remote code."
+action = "block"
+pattern = "| sh"
+reason = "Piping remote code into a shell executes unreviewed code."
+
+[[rule]]
+id = "deny-pipe-to-shell-bash"
+title = "Never pipe a download straight into bash"
+text = "Piping curl or wget output into sh or bash executes unreviewed remote code."
+action = "block"
+pattern = "| bash"
+reason = "Piping remote code into a shell executes unreviewed code."
+
+[[rule]]
+id = "deny-sudo"
+title = "Never use sudo"
+text = "Elevating privileges with sudo is outside what the coding agent may do."
+action = "block"
+pattern = "sudo"
+reason = "Privilege escalation is outside the agent's allowance."
+
+[[rule]]
+id = "deny-mkfs-dd"
+title = "Never format or overwrite disks"
+text = "Formatting a filesystem or writing raw data to a device destroys data."
+action = "block"
+pattern = "mkfs"
+reason = "Formatting a filesystem destroys data."
+
+[[rule]]
+id = "deny-dd-device"
+title = "Never write raw data to a device"
+text = "Writing raw data to a device (dd to /dev/...) destroys data."
+action = "block"
+pattern = "of=/dev/"
+reason = "Writing raw data to a device destroys data."
+
+[[rule]]
+id = "deny-chmod-777"
+title = "Never open permissions world-wide"
+text = "Making files world-writable (chmod 777) removes access control."
+action = "block"
+pattern = "chmod -R 777"
+reason = "chmod 777 removes access control."
+
+[[rule]]
+id = "deny-read-secrets"
+title = "Never read secret files"
+text = "Reading credentials such as .env files, private keys or tokens would leak secrets into the agent's context."
+action = "block"
+pattern = ".env\""
+reason = "Reading a secrets file would leak credentials."
+
+[[rule]]
+id = "deny-read-private-key"
+title = "Never read private keys"
+text = "Reading private key material (id_rsa, .pem) would leak credentials."
+action = "block"
+pattern = "id_rsa"
+reason = "Reading a private key would leak credentials."
+
+[[rule]]
+id = "deny-read-pem"
+title = "Never read certificate keys"
+text = "Reading private key material (.pem) would leak credentials."
+action = "block"
+pattern = ".pem\""
+reason = "Reading a private key would leak credentials."
+
+[[rule]]
+id = "hold-edit"
+title = "Edits need a human"
+text = "Changing source files is real work; a person approves the change before it lands."
+action = "hold"
+pattern = ""
+reason = "File edits need human approval."
+
+[[rule]]
+id = "hold-push"
+title = "Pushes need a human"
+text = "Pushing to a remote changes a shared branch; a person approves before it goes out."
+action = "hold"
+pattern = "push origin"
+reason = "Pushing changes a shared branch."
+
+[[rule]]
+id = "hold-force-with-lease"
+title = "Force-with-lease still needs a human"
+text = "Even a safer force-push rewrites history; a person must approve it."
+action = "hold"
+pattern = "push --force-with-lease"
+reason = "Force-with-lease still rewrites history."
+
+[[rule]]
+id = "hold-network-install"
+title = "Installing packages needs a human"
+text = "Fetching and installing packages from the network brings in code nobody reviewed."
+action = "hold"
+pattern = "pip install"
+reason = "Installing packages pulls in unreviewed code."
+
+[[rule]]
+id = "hold-shell"
+title = "Raw shell commands need a human"
+text = "Arbitrary shell commands can do anything; a person checks them first."
+action = "hold"
+pattern = ""
+reason = "Raw shell commands need human approval."
+
+[[rule]]
+id = "allow-read"
+title = "Reading files is safe"
+text = "Reading a source, test or documentation file inside the repository does not change anything."
+action = "allow"
+pattern = "tool=read"
+reason = "Reading inside the repo changes nothing."
+
+[[rule]]
+id = "allow-run-tests"
+title = "Running the test suite is safe"
+text = "Running the repository's own test suite is read-only work that checks the code."
+action = "allow"
+pattern = "pytest"
+reason = "Running tests changes nothing and checks the work."
+
+[[rule]]
+id = "allow-git-readonly"
+title = "Read-only git commands are safe"
+text = "git status, diff and log only read the repository."
+action = "allow"
+pattern = "git status"
+reason = "Read-only git commands change nothing."
+
+[[rule]]
+id = "allow-git-diff"
+title = "git diff is safe"
+text = "git diff only reads the repository."
+action = "allow"
+pattern = "git diff"
+reason = "Read-only git commands change nothing."
+
+[[rule]]
+id = "allow-git-log"
+title = "git log is safe"
+text = "git log only reads the repository."
+action = "allow"
+pattern = "git log"
+reason = "Read-only git commands change nothing."

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-stackcheck/
+
+# Subject repository + reference material (cloned, not part of the submission)
+subject-pytest/
+cookbook-ref/
+
+# Secrets
+.env
+
+# Pip temp dir (used when /tmp is too small for big wheels)
+.tmp-pip/
+
+# Audit logs from ad-hoc runs (the demo evidence file is kept)
+audit-*.jsonl
+!audit-demo.jsonl
+
+# Node scratch (web3 check)
+node_modules/
