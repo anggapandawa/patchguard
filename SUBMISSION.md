@@ -59,9 +59,11 @@ Action / Proof. Repo must be public, Apache 2.0 or MIT, and the README must incl
    needs to forward the submission link/form** (or the exact submission instructions)
    when he sees it. Until then: nothing can be submitted, and nothing has been.
 
-3. **GitHub repo (public) + push.** The repo is committed locally only. Creating the
-   public GitHub repo and pushing needs aa's GitHub account (`anggapandawa`) — a
-   parent/aa step. Do not push from any other account.
+3. **GitHub repo (public) + push — DONE 5 Dec 2026.** Repo publik
+   https://github.com/anggapandawa/patchguard (branch `main`, commit
+   `298d82c2f7bfed06e123f758e014a3f28ce075d5`, 22 files, lisensi MIT
+   terdeteksi GitHub) — dibuat dan di-push via GitHub REST API dengan akun
+   `anggapandawa`. Do not push from any other account.
 
 4. **Demo video.** The brief's demo is the terminal run above; a recorded
    walkthrough (terminal + narration) still needs to be recorded by a human.
